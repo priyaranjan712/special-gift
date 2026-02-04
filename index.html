@@ -12,6 +12,8 @@
             --rose-primary: #e11d48;
             --rose-soft: #fff1f2;
             --gold: #d4af37;
+            --cursor-x: 50vw;
+            --cursor-y: 40vh;
         }
         body {
             font-family: 'Quicksand', sans-serif;
@@ -34,6 +36,33 @@
             position: absolute;
             pointer-events: none;
             animation: floatUp linear infinite;
+        }
+
+        @keyframes auroraShift {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.35; }
+            50% { transform: translate(-48%, -52%) scale(1.1); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0.35; }
+        }
+
+        .aurora {
+            position: absolute;
+            left: var(--cursor-x);
+            top: var(--cursor-y);
+            width: 520px;
+            height: 520px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 30%, rgba(251, 113, 133, 0.5), rgba(244, 63, 94, 0.2), rgba(255, 255, 255, 0));
+            filter: blur(10px);
+            mix-blend-mode: screen;
+            animation: auroraShift 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .aurora-secondary {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle at 70% 40%, rgba(253, 164, 175, 0.45), rgba(251, 191, 36, 0.2), rgba(255, 255, 255, 0));
+            animation-duration: 14s;
         }
         
         /* Premium UI Elements */
